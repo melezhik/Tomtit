@@ -2,12 +2,13 @@ Revision history for Tomtit
 
 {{$NEXT}}
 
+0.0.38 2026-11-27T13:46:50Z
+
     in Tomtit/Completion.rakumod
     rename all functions 
     clashing with Tomtit module
     to _* to address
-    rakupp issue
-    https://github.com/ash/rakupp/issues/291
+    rakupp issue https://github.com/ash/rakupp/issues/291
     
 0.0.37 2025-08-22T19:20:00Z
 
