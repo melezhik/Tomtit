@@ -44,7 +44,7 @@ sub complete () is export {
 
   if $prev-word eq 'tom' and $current-word ~~ /^ '--cat' | '--edit' | '--remove' /  {
 
-    my $list = scenario-list("{$*CWD}/.tom",2);
+    my $list = _scenario-list("{$*CWD}/.tom",2);
 
     print $mode eq 'tp' ?? 'scenario_list' !! $list;
 
@@ -54,7 +54,7 @@ sub complete () is export {
 
   if $prev-word ~~ /^ '--cat' | '--edit' | '--remove' / or $current-word ~~ /^ '--cat' | '--edit'  | '--remove' / {
 
-    my $list = scenario-list("{$*CWD}/.tom");
+    my $list = _scenario-list("{$*CWD}/.tom");
 
     print $mode eq 'tp' ?? 'scenario_list' !! $list;
 
@@ -66,7 +66,7 @@ sub complete () is export {
 
   if $prev-word eq 'tom' and $current-word ~~ /^ '--profile'  /  {
 
-    my $list = profile-list(2);
+    my $list = _profile-list(2);
 
     print $mode eq 'tp' ?? 'profile_list' !! $list;
 
@@ -76,7 +76,7 @@ sub complete () is export {
 
   if $prev-word ~~ /^ '--profile' / or $current-word ~~ /^ '--profile' / {
 
-    my $list = profile-list();
+    my $list = _profile-list();
 
     print $mode eq 'tp' ?? 'profile_list' !! $list;
 
@@ -88,7 +88,7 @@ sub complete () is export {
 
   if $prev-word eq 'tom' and $current-word ~~ /^ '--env-set' | '--env-edit' | '--env-cat' /  {
 
-    my $list = environment-list("{$*CWD}/.tom/env",2);
+    my $list = _environment-list("{$*CWD}/.tom/env",2);
 
     print $mode eq 'tp' ?? 'env_list' !! $list;
 
@@ -98,7 +98,7 @@ sub complete () is export {
 
   if $prev-word ~~ /^ '--env-set' | '--env-edit' | '--env-cat' / or $current-word ~~ /^ '--env-set' | '--env-edit' | '--env-cat' / {
 
-    my $list = environment-list("{$*CWD}/.tom/env");
+    my $list = _environment-list("{$*CWD}/.tom/env");
 
     print $mode eq 'tp' ?? 'env_list' !! $list;
 
@@ -111,7 +111,7 @@ sub complete () is export {
 
   if $prev-word eq 'tom' && $current-word eq "UNKNOWN" {
 
-    my $list = scenario-list("{$*CWD}/.tom/");
+    my $list = _scenario-list("{$*CWD}/.tom/");
 
     print $mode eq 'tp' ?? 'scenario_list2' !! $list;
 
@@ -134,7 +134,7 @@ sub complete () is export {
 
   # scenarios
 
-  my $list = scenario-list("{$*CWD}/.tom/");
+  my $list = _scenario-list("{$*CWD}/.tom/");
 
   print $mode eq 'tp' ?? 'scenario_list' !! $list;
 
@@ -159,7 +159,7 @@ sub options-list {
     return $list;
 }
 
-sub profile-list ($type = 1) {
+sub _profile-list ($type = 1) {
 
 
   my @list = ( 
@@ -200,7 +200,7 @@ sub profile-list ($type = 1) {
 }
 
 
-sub scenario-list ($dir, $type = 1) {
+sub _scenario-list ($dir, $type = 1) {
 
     my @list = Array.new;
 
@@ -226,7 +226,7 @@ sub scenario-list ($dir, $type = 1) {
 
 }
 
-sub environment-list ($dir, $type = 1 )  {
+sub _environment-list ($dir, $type = 1 )  {
 
 
     my @list = Array.new;

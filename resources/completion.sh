@@ -6,8 +6,8 @@ _tomtit_completions()
   cur_word="${COMP_WORDS[COMP_CWORD]:-UNKNOWN}"
   prev_word=${COMP_WORDS[COMP_CWORD-1]:-UNKNOWN}
 
-  type=$(perl6 -MTomtit::Completion -ecomplete $( IFS=$'\t'; echo "${COMP_WORDS[*]}" ) ${prev_word} ${cur_word} tp)
-  list=$(perl6 -MTomtit::Completion -ecomplete $( IFS=$'\t'; echo "${COMP_WORDS[*]}" ) ${prev_word} ${cur_word} ls)
+  type=$(raku -MTomtit::Completion -ecomplete $( IFS=$'\t'; echo "${COMP_WORDS[*]}" ) ${prev_word} ${cur_word} tp)
+  list=$(raku -MTomtit::Completion -ecomplete $( IFS=$'\t'; echo "${COMP_WORDS[*]}" ) ${prev_word} ${cur_word} ls)
 
 
   if test "${type}" = "profile_list2"; then
